@@ -1,0 +1,17 @@
+// The earlier write-up of the RF test boards. Copy any of it into content.txt.
+// Its photos and report are still in the files folder.
+
+# RF test boards
+subtitle: Cornell Custom Silicon Systems, in progress
+image: cc2500-board.jpg | A render of the current CC2500 board. Power comes in on the left and the radio goes out on the right.
+image: chip.jpg | Our chip, wired into its package.
+image: rf-matching.jpg | The small parts between the radio and its connector.
+pdf: cc2500-report.pdf | Read the CC2500 board report (PDF)
+
+Our team designed a 2.4 GHz radio chip and had it made. On its own, though, a chip can't tell you whether it works. Every circuit inside needs its own power, bias, clock and signals, and you need a way to get the results out to lab equipment. The test hardware does that, and it's my part of the project.
+
+I drew the schematics and the chip's footprint from its pinouts and package dimensions. I also worked with the people who designed each block, including the low-noise amp, power amp and demodulator, so they can test their circuit individually.
+
+It also helps to have a radio to compare ours against. So I designed a second board around the CC2500, a 2.4 GHz transceiver you can buy from TI.
+
+The first version did everything: USB power, a regulator, an antenna. That was the problem. If a test went wrong, any of them could be the reason. The version in the picture takes clean 3.3 V from a bench supply and sends the radio straight out to a connector. Next, I want to take the microcontroller off and put a metal shield over the radio.
