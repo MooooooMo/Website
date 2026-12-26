@@ -1,0 +1,45 @@
+// This file is your whole home page. Lines starting with // are ignored.
+// The first block is about you. Every "# " block after it is a project, shown in this order.
+
+# Hi, I'm Mohamed.
+
+I study electrical and computer engineering at Cornell, class of 2028. Most of what I make is RF hardware: boards that move 2.4 GHz signals around, and the setups to test them.
+
+I lead the Platforms subteam at Cornell Custom Silicon Systems (C2S2), a student team that designs its own chips. When a chip comes back from the fab, we build what it takes to power it up and measure it.
+
+Away from the bench I play and watch football, hike, hang out with friends and watch romantic movies. I'm also learning piano.
+
+link: Email | mae227@cornell.edu
+link: LinkedIn | https://www.linkedin.com/in/mohamed-a-elmi/
+link: Résumé | https://cornell.digication.com/mohamed-elmi/about-me
+
+
+# RF test boards
+subtitle: Cornell Custom Silicon Systems, in progress
+image: cc2500-board.jpg | A render of the current CC2500 board. Power comes in on the left and the radio goes out on the right.
+image: chip.jpg | Our chip, wired into its package.
+image: rf-matching.jpg | The small parts between the radio and its connector.
+pdf: cc2500-report.pdf | Read the CC2500 board report (PDF)
+
+Our team designed a 2.4 GHz radio chip and had it made. On its own, though, a chip can't tell you whether it works. Every circuit inside needs its own power, bias, clock and signals, and you need a way to get the results out to lab equipment. The test hardware does that, and it's my part of the project.
+
+I drew the schematics and the chip's footprint from its pinouts and package dimensions. I also worked with the people who designed each block, including the low-noise amp, power amp and demodulator, so they can test their circuit individually.
+
+It also helps to have a radio to compare ours against. So I designed a second board around the CC2500, a 2.4 GHz transceiver you can buy from TI.
+
+The first version did everything: USB power, a regulator, an antenna. That was the problem. If a test went wrong, any of them could be the reason. The version in the picture takes clean 3.3 V from a bench supply and sends the radio straight out to a connector. Next, I want to take the microcontroller off and put a metal shield over the radio.
+
+
+// To add a project, copy the block below to the end of this file, remove the
+// slashes and put your photos in the "files" folder. Leave out any line you don't need.
+//
+// # Project name
+// subtitle: Class or team, year
+// image: robot.jpg | Optional caption
+// video: demo.mp4
+// pdf: report.pdf | Final report
+// link: Code | https://github.com/you/project
+//
+// What it is and why you made it.
+//
+// What you did, and how it turned out.

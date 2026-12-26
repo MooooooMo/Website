@@ -1,0 +1,18 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f0);--mute:light-dark(#5f5f5f,#a9a9a6);--line:light-dark(#dedede,#333);--soft:light-dark(#f2f2f2,#1e1e1e);--acc:light-dark(#b01c16,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:1160px;padding:0 max(5vw,18px);background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,p,figure{margin:0}h1,h2{line-height:1.08;letter-spacing:-.025em;font-weight:700;overflow-wrap:break-word;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(27px,3.4vw,38px)}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:.22em}a:hover{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sub{color:var(--mute);margin-top:6px}.text{max-width:62ch}.text p{margin-top:16px;white-space:pre-line}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;font-weight:600}.links a{display:inline-flex;align-items:center;min-height:44px}
+header{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;padding:clamp(56px,10vw,120px) 0 clamp(44px,7vw,80px)}header .text{flex:1 1 320px;font-size:19px}header img{width:170px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,64px);align-items:start;padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}article.plain{display:block}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.media figure:first-child,.media .wide{grid-column:1/-1}
+.media img,.media video{display:block;width:100%;height:auto;border-radius:6px;background:var(--soft)}.media figure:not(:first-child) img{aspect-ratio:4/3;object-fit:cover}
+figcaption{color:var(--mute);font-size:15px;line-height:1.4;margin-top:6px}
+.soon{border-top:1px solid var(--line);padding:40px 0 90px;color:var(--mute)}
+@media(min-width:761px){article .media{position:sticky;top:24px}}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}}

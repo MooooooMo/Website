@@ -1,23 +1,29 @@
-# Mohamed Elmi Portfolio
+# Mohamed Elmi
 
-A static portfolio built from Mohamed's Cornell Digication pages. It includes eight project pages, original hardware imagery, project reports, and links to the original Digication pages for the résumé, Bird-Tag report, and OptiSleep report.
+My portfolio. Plain HTML, with nothing to install or build. To preview it, run `python3 -m http.server 8000` in this folder and open <http://localhost:8000>.
 
-## Preview locally
+## Add a project
 
-From this directory, run `python3 -m http.server 8000` and open <http://localhost:8000>. The site also works by opening `index.html` after extracting the archive.
+1. Open the `files` folder on GitHub, choose **Add file > Upload files**, and add your photos, videos or PDFs.
+2. Open `content.txt`, click the pencil, and add a block:
 
-## Publish on GitHub Pages
+   ```
+   # Project name
+   subtitle: Class or team, year
+   image: robot.jpg | Optional caption
+   link: Code | https://github.com/you/project
 
-In **Settings → Pages**, choose **Deploy from a branch**, choose **main** and **/(root)**, then save. The URL appears in **Settings → Pages** once publishing finishes.
+   What you built, your part in it, and how it turned out.
+   ```
 
-The site has no build step. Navigation and asset links are relative, so it works at a user homepage or under a project repository path.
+3. Click **Commit changes**. The site updates in a minute or two.
 
-## Edit the portfolio
+File names must match exactly, including capitals. Use JPG, PNG, WebP or GIF for photos (not HEIC) and MP4 for video. Files uploaded on github.com can be up to 25 MB each.
 
-Edit the bio and Digication résumé link in `about.html`. Project summaries appear on the homepage and their category page, and the longer writeups are in `projects/`. Shared styles and source media live in `assets/`.
+## Put it live
 
-## Sources
+In **Settings > Pages**, set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`. The address is <https://mooooomo.github.io/Website/>.
 
-- [Original Cornell Digication portfolio](https://cornell.digication.com/mohamed-elmi/about-me)
-- [Portfolio layout reference](https://wali-afridi.github.io/)
-- [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+## Older pages
+
+`about.html`, `c2s2.html`, `coursework.html`, `personal.html` and everything in `projects/` and `assets/` are from the first version of the site. They still open by address, but the home page no longer links to them. Their text can be moved into `content.txt` one project at a time.
