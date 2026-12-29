@@ -18,7 +18,7 @@ File names must match exactly, including capitals. Use JPG, PNG, WebP or GIF for
 
 ## Put it live
 
-In **Settings > Pages**, set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`. The address is <https://mooooomo.github.io/Website/>.
+In **Settings > Pages**, set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`. The address is <https://moooooomo.github.io/Website/>.
 
 ## Older pages
 
