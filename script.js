@@ -9,11 +9,11 @@ function parse(txt) {
     if (line.startsWith('//')) continue;
     if (line.startsWith('# ')) { blocks.push({ title: line.slice(2).trim(), subtitle: '', card: '', type: '', tag: '', body: '', links: [], images: [], videos: [], spots: [], versions: [] }); continue; }
     const b = blocks.at(-1); if (!b) continue;
-    const m = line.match(/^(subtitle|card|type|tag|featured|demo|art|image|video|pdf|link|spot|version)\s*:\s*(.*)$/i);
+    const m = line.match(/^(subtitle|card|type|tag|featured|demo|image|video|pdf|link|spot|version)\s*:\s*(.*)$/i);
     if (!m) { b.body += line + '\n'; continue; }
     const key = m[1].toLowerCase(), [one, two = '', three = ''] = parts(m[2]);
-    if (!one || one.toLowerCase() === 'blank') continue;
-    if (key === 'image' || key === 'video') b[key + 's'].push({ src: file(one), caption: two });
+    if (!one) continue;
+    if (key === 'image' || key === 'video') b[key + 's'].push({ src: file(one), caption: two, blank: one.toLowerCase() === 'blank' });
     else if (key === 'pdf') b.links.push([two || 'PDF', file(one)]);
     else if (key === 'link') b.links.push([two ? one : one.replace(/^(https?:\/\/|mailto:)/i, ''), two || one]);
     else if (key === 'version') b.versions.push([one, two]);
@@ -31,6 +31,7 @@ const paras = b => b.body.trim().split(/\n\s*\n/).filter(s => s.trim()).map(s =>
 const address = to => /^[^\s@/:]+@[^\s@/]+$/.test(to) ? 'mailto:' + to : /^(https?:|mailto:|files\/)/i.test(to) ? to : 'https://' + to.replace(/^[a-z]+:/i, '');
 const links = b => b.links.length ? [make('div', { className: 'links' }, ...b.links.map(([label, to]) => make('a', { href: address(to), textContent: label })))] : [];
 const picture = (m, title) => make('img', { src: m.src, alt: m.caption || title, onload() { this.classList.toggle('tall', this.naturalHeight > this.naturalWidth); }, onerror() { console.warn('Not found: ' + m.src); (this.closest('.shot') || this).remove(); } });
+const slot = m => make('div', { className: 'slot', textContent: m.caption || 'Photo' });
 const pick = (buttons, b) => buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
 
 function board(p) {
@@ -47,26 +48,26 @@ function versions(p) {
 }
 
 function article(p) {
-  const stage = make('div', { className: 'stage' }), shots = p.images.map((m, i) => { const b = make('button', { className: 'shot', ariaLabel: 'Enlarge: ' + (m.caption || p.title) }, picture(m, p.title)); b.addEventListener('click', () => zoom(p, i)); return b; });
+  const stage = make('div', { className: 'stage' }), shots = p.images.map((m, i) => { if (m.blank) return slot(m); const b = make('button', { className: 'shot', ariaLabel: 'Enlarge: ' + (m.caption || p.title) }, picture(m, p.title)); b.addEventListener('click', () => zoom(p, p.images.filter(m => !m.blank).indexOf(m))); return b; });
   let rest = shots;
-  if (p.spots.length && p.images.length) { stage.append(...board(p)); rest = shots.slice(1); }
+  if (p.spots.length && p.images[0] && !p.images[0].blank) { stage.append(...board(p)); rest = shots.slice(1); }
   else if (demos[p.demo]) stage.append(demos[p.demo]());
   else if (shots.length) { stage.append(shots[0]); rest = shots.slice(1); }
-  else if (art[p.art]) stage.append(make('div', { className: 'demo', innerHTML: art[p.art] }));
   if (p.versions.length) stage.append(versions(p));
-  stage.append(...p.videos.map(v => make('video', { src: v.src, controls: true, playsInline: true, preload: 'metadata', ariaLabel: v.caption || p.title })));
+  stage.append(...p.videos.map(v => v.blank ? slot(v) : make('video', { src: v.src, controls: true, playsInline: true, preload: 'metadata', ariaLabel: v.caption || p.title })));
   if (rest.length) stage.append(make('div', { className: 'shots' }, ...rest));
   return make('article', {}, make('div', {}, make('h2', { textContent: p.title }), ...(p.subtitle ? [make('span', { className: 'pill', textContent: p.subtitle })] : []), ...paras(p), ...links(p)), ...(stage.children.length ? [stage] : []));
 }
 
 function card(p) {
   const pic = make('div', { className: 'pic' });
-  if (p.images[0]) pic.append(picture(p.images[0], p.title)); else if (art[p.art]) pic.innerHTML = art[p.art];
+  const m = p.images.find(m => !m.blank);
+  pic.append(m ? picture(m, p.title) : slot(p.images[0] || { caption: 'Photo' }));
   return make('a', { className: 'card', href: '#p-' + p.id }, pic, make('h3', { textContent: p.title }), make('p', { textContent: p.card }));
 }
 
 function zoom(p, i) {
-  const box = at('zoom'), n = p.images.length, m = p.images[i = (i + n) % n], btn = (t, f) => { const b = make('button', { className: 'chip', textContent: t }); b.addEventListener('click', f); return b; };
+  const all = p.images.filter(m => !m.blank), box = at('zoom'), n = all.length, m = all[i = (i + n) % n], btn = (t, f) => { const b = make('button', { className: 'chip', textContent: t }); b.addEventListener('click', f); return b; };
   box.replaceChildren(make('figure', {}, make('img', { src: m.src, alt: m.caption || p.title }), make('figcaption', {}, ...(n > 1 ? [btn('Previous', () => zoom(p, i - 1))] : []), m.caption, ...(n > 1 ? [btn('Next', () => zoom(p, i + 1))] : []), btn('Close', () => box.close()))));
   box.onkeydown = e => { if (n > 1 && /^Arrow(Left|Right)$/.test(e.key)) zoom(p, i + (e.key === 'ArrowLeft' ? -1 : 1)); };
   box.onclick = e => { if (/^(IMG|FIGURE)$/.test(e.target.tagName)) box.close(); };

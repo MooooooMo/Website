@@ -70,9 +70,3 @@ function race() {
   show(155); box.append(make('h3', { textContent: 'Race them' }), ...lanes.map(l => l.el), btn, end); return box;
 }
 const demos = { filter, race };
-
-// Drawings for projects that have no photo yet.
-const art = {
-  waves: '<svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"><path d="M92 112q34 38 0 76M122 86q56 64 0 128M152 60q78 90 0 180"/><path opacity=".45" d="M252 112q-26 38 0 76M226 90q-42 60 0 120"/></g><rect x="44" y="124" width="26" height="52" rx="6" fill="var(--ink)"/><g stroke="var(--ink)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M318 118v58l-24 62M318 176l28 60M318 126l-32 30M318 126l38-20"/></g><circle cx="318" cy="78" r="20" fill="var(--ink)"/></svg>',
-  glove: '<svg viewBox="0 0 400 300" aria-hidden="true"><g stroke="var(--ink)" stroke-width="32" stroke-linecap="round" fill="none"><path d="M150 180V96M188 170V62M226 170V70M264 182V104M136 226l-46-44"/></g><rect x="132" y="150" width="150" height="112" rx="34" fill="var(--ink)"/><g stroke="var(--acc)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M150 188V98M188 184V64M226 184V72M264 188V106M142 226l-50-46"/></g><rect x="172" y="198" width="66" height="40" rx="5" fill="var(--acc)"/></svg>'
-};

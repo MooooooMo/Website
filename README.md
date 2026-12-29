@@ -7,6 +7,7 @@ My portfolio. Plain HTML, with nothing to install or build. To preview it, run `
 Everything on the page is in `content.txt`. On GitHub, open it, click the pencil, edit and choose **Commit changes**. The site updates in a minute or two. A guide to every line is at the bottom of that file.
 
 - **New photo:** upload it to the `files` folder (**Add file > Upload files**), then add `image: name.jpg | Caption` to the project.
+- **Empty slot:** `image: blank | What goes here` holds a place for a photo. Replace `blank` with the file name when you have it, or delete the line to hide it.
 - **New project:** copy a project block and change it. Add `featured: yes` to show it large.
 - **Dots on a board photo:** `spot: 50 30 | Part name | What it does` puts a dot 50% across and 30% down the first photo.
 - **"What I did" switch:** put `==two equals signs==` around the parts you did yourself.
