@@ -1,96 +1,146 @@
 // This file is your whole site. Change the words here and the page changes.
-//
-// Lines starting with // are ignored.
-// Lines starting with > are blank prompts, shown in grey. Replace them with your own words.
-// "image: blank | label" is an empty photo slot. To fill it, put the photo in the
-// "files" folder and write its name instead:  image: board-top.jpg | Your caption
-// Delete any line or block you don't need. Projects show in the order they are here.
-
+// Lines starting with // are ignored. The guide to every line is at the bottom.
 
 # Hi, I'm Mohamed.
-image: blank | Photo of you
 
 I'm an electrical and computer engineering student at Cornell, class of 2028. I like RF, and I design boards and test setups for it.
 
 I lead the Platforms subteam at Cornell Custom Silicon Systems. Outside the lab I play football, hike and watch romantic movies, and I'm learning piano.
 
 link: LinkedIn | https://www.linkedin.com/in/mohamed-a-elmi/
+link: GitHub | https://github.com/MooooooMo
 link: Résumé | https://cornell.digication.com/mohamed-elmi/about-me
 link: Email | mae227@cornell.edu
 
 
 # RF test boards
+subtitle: Cornell Custom Silicon Systems, in progress
+tag: Team
+featured: yes
+card: Boards that let us power up and measure a 2.4 GHz radio chip our team designed.
+image: cc2500-board.jpg | The CC2500 board, version 2
+image: chip.jpg | Our chip, wired into its package
+image: chip-pins.png | All 68 pins, drawn as a schematic symbol
+image: rf-matching.jpg | The matching parts up close
+spot: 12 68 | Power in | Clean 3.3 V from a bench supply.
+spot: 21 30 | USB-C | Only for data now. On the first version it powered the board too.
+spot: 47.7 32 | RP2040 | The microcontroller. It sets up the radio and runs the tests.
+spot: 57.9 61 | CC2500 | TI's 2.4 GHz radio, the one we compare our chip against.
+spot: 67.7 62 | Matching network | Tiny capacitors and inductors that bring the radio's two pins onto one 50 ohm line.
+spot: 86 63 | Radio out | A cable goes straight to the lab equipment, so there's no antenna to second-guess.
+version: V1 | Everything on one board: USB power, a regulator, an antenna. If a test failed, any of them could be why.
+version: V2 | The one pictured. Clean power comes in on one side and the radio goes straight out on the other.
+version: V3 | The plan: take the microcontroller off and put a metal shield over the radio.
+pdf: cc2500-report.pdf | Read the board report
+
+Our team designed a 2.4 GHz radio chip and had it made. A bare chip can't tell you whether it works, though. Every circuit inside needs power, bias, a clock and a way to get signals out to lab equipment.
+
+==I design the hardware that does that.== ==I drew the schematics and the chip's footprint==, and worked with the people behind each circuit so they can test their own part.
+
+==I also designed a board around the CC2500==, a radio you can buy, so we have something known to compare ours against. Tap the dots to look around it.
+
+
+# RC filter
+subtitle: ECE 4530
+tag: Class
+featured: yes
+card: A 100 MHz filter that stopped being 100 MHz once it was laid out.
+demo: filter
+image: rc-layout.webp | The layout. Most of it is one capacitor, split into many
+image: rc-cutoff.png | Before and after extraction, photographed off my screen
+pdf: rc-filter-report.pdf | Read the report
+
+A resistor and a capacitor should be the easy one. ==I designed a low-pass filter in Cadence to cut off at 100 MHz==, and on paper it did.
+
+Then it got real. Using the process's own device models brought the cutoff down to 89.5 MHz. ==I laid it out, passed DRC and LVS==, and extracting the wiring pulled it down again, to 81.0 MHz.
+
+Drag the slider to see what that does to a signal.
+
+
+# TinyRV1 processor
+subtitle: ECE 2300
+tag: Class
+featured: yes
+card: A small RISC-V processor, raced against a circuit that can only add.
+demo: race
+image: tinyrv1-system.webp | Tracing the slowest path by hand
+image: tinyrv1-scope.png | The adding loop on the scope: 12.4 µs
+image: accelerator-sketch.png | My sketch of the accelerator
+pdf: tinyrv1-report.pdf | Read the report
+
+==My partner and I built a processor on an FPGA== that runs a small piece of RISC-V. ==Then we built a second circuit that does one thing: add up a list.==
+
+The processor needs five instructions for every number. The accelerator just adds. For 31 numbers that's 155 cycles against 41.
+
+
+# Bird-Tag board
 subtitle: Cornell Custom Silicon Systems
-card: > One line about the new boards
-image: blank | New board, main photo
-image: blank | Close-up
-image: blank | Layout
-image: blank | On the bench
+tag: Team
+card: A test board for a tag that a bird could wear one day.
+image: bird-tag.png | The proof-of-concept board
+spot: 6 13 | Microphone | For listening.
+spot: 70 13 | 40-pin header | Where our custom chips plug in.
+spot: 80 40 | Clock outputs | Three connectors for sending clocks off the board.
+spot: 52.6 54.7 | RP2040 | The microcontroller running it all.
+spot: 17 78 | This guy | Takes a bow. Not electrically connected.
+link: Report on Digication | https://cornell.digication.com/mohamed-elmi/contact
 
-> What are these boards for? Say it the way you'd tell a friend.
+This is the proof of concept: a full-size board for trying out the parts before anything gets small.
 
-> What did you do yourself? What was the hardest part?
-
-> What happened when you powered them up, and what's next?
-
-
-# Project 2
-subtitle: Class, team or personal
-card: > One line about it
-image: blank | Main photo
-image: blank | Detail
-image: blank | Detail
-
-> What is it, and why did you make it?
-
-> What was your part?
-
-> How did it turn out?
+==I designed and routed the four-layer board==, with power, flash memory, a microphone, a motion sensor and a header for our custom analog and digital chips. ==Then I helped it come alive, debugging power, clocks and communication.==
 
 
-# Project 3
-subtitle: Class, team or personal
-card: > One line about it
-image: blank | Main photo
-image: blank | Detail
-image: blank | Detail
+# OptiSleep
+subtitle: ECE 3140
+tag: Class
+card: A wrist alarm that tries to wake you at a good moment.
+image: optisleep.webp | The prototype, on a wrist, with a lot of wires
+link: Report on Digication | https://cornell.digication.com/mohamed-elmi/class-projects
 
-> What is it, and why did you make it?
+Our team built an alarm that watches your pulse and movement, guesses how deeply you're asleep and uses that to decide when to wake you.
 
-> What was your part?
-
-> How did it turn out?
+==I wrote the driver for the motion sensor and the status lights.== ==I also did the snooze button==, which may be the most important part, and the link that sends the data to a laptop.
 
 
-# Project 4
-subtitle: Class, team or personal
-card: > One line about it
-image: blank | Main photo
-image: blank | Detail
-image: blank | Detail
+# RF motion sensing
+subtitle: Personal, in progress
+tag: Personal
+card: Sensing movement with radio waves in place of a camera.
+art: waves
+link: The MIT project that inspired it | https://rfpose.csail.mit.edu/
 
-> What is it, and why did you make it?
+MIT's RF-Pose uses radio signals to follow how people move. I wanted to see how far I could get on my own.
 
-> What was your part?
-
-> How did it turn out?
+==I'm designing both halves at 2.4 GHz==: a transmitter, and a receiver that picks up the reflections and mixes them down to something a microcontroller can read.
 
 
-# Experience
-type: list
-> Dates | Role | Company or team
-> Dates | Role | Company or team
-> Dates | Role | Company or team
+# Gesture-to-speech glove
+subtitle: Personal
+tag: Personal
+card: A glove that turns hand gestures into spoken words.
+art: glove
+
+==I built a glove with a flex sensor for each finger and a motion sensor for the hand.== An ESP32-S3 reads them all and streams the data to a classifier.
+
+It recognizes more than ten gestures and turns them into speech. ==I also calibrated the sensors==, so they pick up how far each finger bends and how the hand moves.
 
 
-# Classes
-type: list
-> Course number | Course name | What you built
-> Course number | Course name | What you built
-> Course number | Course name | What you built
-
-
-// Other lines a project can have:
+// ---------------------------------------------------------------------------
+// HOW TO ADD A PROJECT: copy a block above and change it. Every line is optional.
+//
+// # Name of the project
+// subtitle: Class, team or personal
+// tag: Team                  makes a filter button above the project grid
+// featured: yes              shows it large, above the grid
+// card: One line for the grid
+// image: photo.jpg | Caption       put the photo in the "files" folder first
 // video: demo.mp4 | Caption
 // pdf: report.pdf | Read the report
 // link: Code | https://github.com/you/project
+// version: V1 | What it was like
+// spot: 50 30 | Part name | What it does
+//    A dot on the first photo: 50% across, 30% down.
+//
+// Leave a blank line between paragraphs.
+// Put ==two equals signs== around the parts you did yourself. The "What I did"
+// switch at the top of the page highlights them.

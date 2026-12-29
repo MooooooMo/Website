@@ -12,15 +12,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Everything below the menu comes from content.txt. Edit that file, not this one. -->
-<nav aria-label="Main"><a class="name" href="#top">Mohamed Elmi</a><a href="#projects">Projects</a><a href="#more">Experience</a><a href="#contact">Contact</a></nav>
-<header id="top"><h1>Hi, I'm Mohamed.</h1></header>
+<!-- The words and photos come from content.txt. Edit that file, not this one. -->
+<nav aria-label="Main"><a class="name" href="#top">Mohamed Elmi</a><a href="#featured">Featured</a><a href="#projects">All projects</a><a href="#contact">Contact</a><button id="mine" class="switch" aria-pressed="false"><i></i>What I did</button></nav>
+<header id="top"><div id="hello"><h1>Hi, I'm Mohamed.</h1></div><div id="radio"></div></header>
 <main>
+<section id="featured"></section>
 <section id="projects"></section>
-<section id="work"></section>
 <section id="more"></section>
 </main>
 <footer id="contact"></footer>
+<dialog id="sheet" aria-label="Project"></dialog>
+<dialog id="zoom" aria-label="Photo"></dialog>
+<script src="demos.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,96 @@
+// This file is your whole site. Change the words here and the page changes.
+//
+// Lines starting with // are ignored.
+// Lines starting with > are blank prompts, shown in grey. Replace them with your own words.
+// "image: blank | label" is an empty photo slot. To fill it, put the photo in the
+// "files" folder and write its name instead:  image: board-top.jpg | Your caption
+// Delete any line or block you don't need. Projects show in the order they are here.
+
+
+# Hi, I'm Mohamed.
+image: blank | Photo of you
+
+I'm an electrical and computer engineering student at Cornell, class of 2028. I like RF, and I design boards and test setups for it.
+
+I lead the Platforms subteam at Cornell Custom Silicon Systems. Outside the lab I play football, hike and watch romantic movies, and I'm learning piano.
+
+link: LinkedIn | https://www.linkedin.com/in/mohamed-a-elmi/
+link: Résumé | https://cornell.digication.com/mohamed-elmi/about-me
+link: Email | mae227@cornell.edu
+
+
+# RF test boards
+subtitle: Cornell Custom Silicon Systems
+card: > One line about the new boards
+image: blank | New board, main photo
+image: blank | Close-up
+image: blank | Layout
+image: blank | On the bench
+
+> What are these boards for? Say it the way you'd tell a friend.
+
+> What did you do yourself? What was the hardest part?
+
+> What happened when you powered them up, and what's next?
+
+
+# Project 2
+subtitle: Class, team or personal
+card: > One line about it
+image: blank | Main photo
+image: blank | Detail
+image: blank | Detail
+
+> What is it, and why did you make it?
+
+> What was your part?
+
+> How did it turn out?
+
+
+# Project 3
+subtitle: Class, team or personal
+card: > One line about it
+image: blank | Main photo
+image: blank | Detail
+image: blank | Detail
+
+> What is it, and why did you make it?
+
+> What was your part?
+
+> How did it turn out?
+
+
+# Project 4
+subtitle: Class, team or personal
+card: > One line about it
+image: blank | Main photo
+image: blank | Detail
+image: blank | Detail
+
+> What is it, and why did you make it?
+
+> What was your part?
+
+> How did it turn out?
+
+
+# Experience
+type: list
+> Dates | Role | Company or team
+> Dates | Role | Company or team
+> Dates | Role | Company or team
+
+
+# Classes
+type: list
+> Course number | Course name | What you built
+> Course number | Course name | What you built
+> Course number | Course name | What you built
+
+
+// Other lines a project can have:
+// video: demo.mp4 | Caption
+// pdf: report.pdf | Read the report
+// link: Code | https://github.com/you/project
